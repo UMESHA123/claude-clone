@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Web Project</title>
+  <style>
+    #todo-list { list-style: none; padding: 0; margin: 0; } #todo-input { width: 50%; height: 30px; font-size: 18px; padding: 10px; } #add-todo-btn { height: 50px; width: 100px; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <h1>Todo List</h1><ul id='todo-list'></ul><input id='todo-input' type='text' placeholder='Enter todo item'><button id='add-todo-btn'>Add Todo</button>
+
+  <script>
+    document.getElementById('add-todo-btn').addEventListener('click', addTodoItem); function addTodoItem() { const todoInput = document.getElementById('todo-input'); const todoList = document.getElementById('todo-list'); const todoItem = document.createElement('li'); todoItem.textContent = todoInput.value; todoList.appendChild(todoItem); todoInput.value = ''; }
+  </script>
+</body>
+</html>
