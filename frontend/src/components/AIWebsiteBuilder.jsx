@@ -1,79 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import axios from 'axios';
-// Website Templates
-// const websiteTemplates = {
-//   'landing': `
-//     <div style="font-family: -apple-system, sans-serif; margin: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh;">
-//       <nav style="padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; color: white;">
-//         <h1 style="font-size: 24px;">SaaS Product</h1>
-//         <div style="display: flex; gap: 30px;">
-//           <a href="#" style="color: white; text-decoration: none;">Features</a>
-//           <a href="#" style="color: white; text-decoration: none;">Pricing</a>
-//           <a href="#" style="color: white; text-decoration: none;">Contact</a>
-//         </div>
-//       </nav>
-//       <div style="text-align: center; padding: 100px 20px; color: white;">
-//         <h1 style="font-size: 56px; margin-bottom: 20px;">Transform Your Business</h1>
-//         <p style="font-size: 24px; margin-bottom: 40px;">The all-in-one solution for modern teams</p>
-//         <button style="background: white; color: #667eea; padding: 16px 32px; border: none; border-radius: 50px; font-size: 18px; font-weight: 600; cursor: pointer;">Get Started Free</button>
-//       </div>
-//     </div>
-//   `,
-//   'portfolio': `
-//     <div style="font-family: -apple-system, sans-serif; margin: 0; background: #1a1a1a; color: white; min-height: 100vh;">
-//       <header style="padding: 30px 50px; text-align: center;">
-//         <h1 style="font-size: 48px; margin-bottom: 10px;">John Doe</h1>
-//         <p style="font-size: 20px; color: #888;">Professional Photographer</p>
-//       </header>
-//       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 50px;">
-//         <div style="height: 300px; background: #333; border-radius: 10px;"></div>
-//         <div style="height: 300px; background: #333; border-radius: 10px;"></div>
-//         <div style="height: 300px; background: #333; border-radius: 10px;"></div>
-//         <div style="height: 300px; background: #333; border-radius: 10px;"></div>
-//       </div>
-//     </div>
-//   `,
-//   'ecommerce': `
-//     <div style="font-family: -apple-system, sans-serif; margin: 0; background: #f5f5f5; min-height: 100vh; padding: 50px;">
-//       <div style="max-width: 1200px; margin: 0 auto; background: white; border-radius: 20px; padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
-//         <div style="background: #f0f0f0; border-radius: 15px; height: 500px;"></div>
-//         <div>
-//           <h1 style="font-size: 36px; margin-bottom: 20px;">Premium Wireless Headphones</h1>
-//           <p style="font-size: 32px; color: #667eea; font-weight: 600; margin-bottom: 20px;">$299.99</p>
-//           <p style="color: #666; line-height: 1.6; margin-bottom: 30px;">Experience crystal-clear audio with our premium wireless headphones. Features include noise cancellation, 30-hour battery life, and premium comfort.</p>
-//           <button style="background: #667eea; color: white; padding: 16px 40px; border: none; border-radius: 10px; font-size: 18px; font-weight: 600; cursor: pointer; width: 100%;">Add to Cart</button>
-//         </div>
-//       </div>
-//     </div>
-//   `,
-//   'restaurant': `
-//     <div style="font-family: -apple-system, sans-serif; margin: 0; background: #2d1810; color: white; min-height: 100vh;">
-//       <header style="text-align: center; padding: 60px 20px; background: #1a0f08;">
-//         <h1 style="font-size: 48px; margin-bottom: 10px;">La Cuisine</h1>
-//         <p style="font-size: 20px; color: #d4a373;">Fine Dining Experience</p>
-//       </header>
-//       <div style="max-width: 800px; margin: 50px auto; padding: 20px;">
-//         <h2 style="font-size: 32px; margin-bottom: 30px; color: #d4a373;">Menu</h2>
-//         <div style="margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #444;">
-//           <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
-//             <h3 style="font-size: 20px;">Grilled Salmon</h3>
-//             <span style="color: #d4a373; font-weight: 600;">$28</span>
-//           </div>
-//           <p style="color: #aaa; font-size: 14px;">Fresh Atlantic salmon with seasonal vegetables</p>
-//         </div>
-//         <div style="margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #444;">
-//           <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
-//             <h3 style="font-size: 20px;">Beef Tenderloin</h3>
-//             <span style="color: #d4a373; font-weight: 600;">$35</span>
-//           </div>
-//           <p style="color: #aaa; font-size: 14px;">Premium cut with truffle mashed potatoes</p>
-//         </div>
-//       </div>
-//     </div>
-//   `
-// };
 
-// Example Prompts Data
 const examplePrompts = [
   { icon: "🚀", text: "Create a landing page for a SaaS product" },
   { icon: "📸", text: "Portfolio website for a photographer" },
@@ -105,17 +32,7 @@ const AIWebsiteBuilder = () => {
     }
   }, [inputValue]);
 
-  // const getTemplate = (input) => {
-  //   const lowerInput = input.toLowerCase();
-  //   if (lowerInput.includes('portfolio') || lowerInput.includes('photographer')) {
-  //     return websiteTemplates.portfolio;
-  //   } else if (lowerInput.includes('ecommerce') || lowerInput.includes('product') || lowerInput.includes('shop')) {
-  //     return websiteTemplates.ecommerce;
-  //   } else if (lowerInput.includes('restaurant') || lowerInput.includes('menu') || lowerInput.includes('food')) {
-  //     return websiteTemplates.restaurant;
-  //   }
-  //   return websiteTemplates.landing;
-  // };
+
 
   const handleGenerate = async () => {
     if (!inputValue.trim()) {
@@ -132,20 +49,7 @@ const AIWebsiteBuilder = () => {
 
     setMessages((prev) => [...prev, userMessage]);
     setIsLoading(true);
-    // setInputValue('');
-
-    // Simulate AI response
-    // setTimeout(() => {
-    //   const template = getTemplate(inputValue);
-    //   const aiMessage = {
-    //     type: 'ai',
-    //     content: inputValue,
-    //     template: template
-    //   };
-
-    //   setMessages(prev => [...prev, aiMessage]);
-    //   setIsLoading(false);
-    // }, 2000);
+ 
     const res = await axios.get(`http://localhost:3000?query=${inputValue}`);
     console.log(res)
     if (res.status === 200) {
